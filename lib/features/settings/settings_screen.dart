@@ -1,10 +1,10 @@
+import 'package:deus_wallet_flutter/features/onboarding/onboarding_welcome_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../services/secure_store.dart';
 import '../../services/settings/settings_provider.dart';
 import '../../models/base_currency.dart';
-import '../onboarding/onboarding_screen.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -91,7 +91,7 @@ class SettingsScreen extends ConsumerWidget {
                 await SecureStore().wipe();
                 if (!context.mounted) return;
                 Navigator.of(context).pushAndRemoveUntil(
-                  MaterialPageRoute(builder: (_) => const OnboardingScreen()),
+                  MaterialPageRoute(builder: (_) => const OnboardingWelcomeScreen()),
                       (r) => false,
                 );
               },

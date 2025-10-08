@@ -33,7 +33,10 @@ class _UnlockScreenState extends State<UnlockScreen> {
   }
 
   Future<void> _tryPin() async {
-    setState(() { _busy = true; _err = null; });
+    setState(() {
+      _busy = true;
+      _err = null;
+    });
     try {
       final has = await PinService().hasPin();
       if (!has) throw Exception('PIN не задан. Сначала установите PIN.');
@@ -43,9 +46,13 @@ class _UnlockScreenState extends State<UnlockScreen> {
       if (!mounted) return;
       Navigator.pop(context, true);
     } catch (e) {
-      setState(() { _err = e.toString(); });
+      setState(() {
+        _err = e.toString();
+      });
     } finally {
-      setState(() { _busy = false; });
+      setState(() {
+        _busy = false;
+      });
     }
   }
 
@@ -58,36 +65,52 @@ class _UnlockScreenState extends State<UnlockScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Unlock')),
+      appBar: AppBar(title: const Text('Authorization')),
       body: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(32),
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             TextField(
               controller: _pin,
               obscureText: true,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(labelText: 'PIN', border: OutlineInputBorder()),
+              decoration: const InputDecoration(
+                  labelText: 'PIN',
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.all(
+                      Radius.circular(16),
+                    ),
+                  ),
+                  prefixIcon: Icon(Icons.lock_outline)),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 36),
             Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 FilledButton(
                   onPressed: _busy ? null : _tryPin,
-                  child: Text(_busy ? 'Проверяю...' : 'Разблокировать'),
+                  child: Text(
+                    _busy ? 'Checking...' : 'Unlock',
+                    style: TextStyle(fontSize: 18),
+                  ),
                 ),
                 const SizedBox(width: 12),
                 OutlinedButton.icon(
                   onPressed: _busy ? null : _tryBiometric,
                   icon: const Icon(Icons.fingerprint),
-                  label: const Text('Биометрия'),
+                  label: const Text(
+                    'Touch ID',
+                    style: TextStyle(fontSize: 18),
+                  ),
                 ),
               ],
             ),
-            if (_err != null) Padding(
-              padding: const EdgeInsets.only(top: 12),
-              child: Text(_err!, style: const TextStyle(color: Colors.red)),
-            ),
+            if (_err != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Text(_err!, style: const TextStyle(color: Colors.red)),
+              ),
           ],
         ),
       ),

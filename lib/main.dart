@@ -13,7 +13,6 @@ import 'services/settings/settings_provider.dart';
 
 // Screens
 import 'app_root.dart';
-import 'features/onboarding/onboarding_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

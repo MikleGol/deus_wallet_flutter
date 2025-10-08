@@ -11,18 +11,14 @@ class OnboardingWelcomeScreen extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               const Spacer(),
               const Icon(Icons.wallet, size: 96),
               const SizedBox(height: 16),
               Text('Deus Wallet', style: Theme.of(context).textTheme.headlineMedium),
               const SizedBox(height: 8),
-              Text(
-                'A self-custody wallet. You control the keys.',
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
+              Text('A self-custody wallet. You control the keys.',
+                  textAlign: TextAlign.center),
               const Spacer(),
               SizedBox(
                 width: double.infinity,
